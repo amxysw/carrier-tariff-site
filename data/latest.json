@@ -1,12 +1,12 @@
 {
-  "updated": "2026-11-28 20:57:23",
+  "updated": "2026-11-28 21:17:53",
   "default": "jiangxi",
   "sections": [
     {
       "section": "quanguo",
       "name": "全网(全国)",
       "total": 1557,
-      "updated": "2026-11-28 20:35:46"
+      "updated": "2026-11-28 21:16:40"
     },
     {
       "section": "anhui",
@@ -30,7 +30,7 @@
       "section": "fujian",
       "name": "福建",
       "total": 1589,
-      "updated": "2026-11-28 20:45:58"
+      "updated": "2026-11-28 21:17:53"
     },
     {
       "section": "gansu",
@@ -102,7 +102,7 @@
       "section": "jiangxi",
       "name": "江西",
       "total": 2449,
-      "updated": "2026-11-28 20:46:42"
+      "updated": "2026-11-28 21:17:16"
     },
     {
       "section": "jilin",
@@ -263,8 +263,8 @@
       "gq": 5,
       "dist": {
         "个人资费": {
-          "套餐": 668,
           "营销活动": 316,
+          "套餐": 668,
           "加装包": 600
         },
         "政企资费": {
