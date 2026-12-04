@@ -1122,7 +1122,7 @@ function renderAnnounceList() {
       "</div>" +
       "</div>" +
 
-      "</div>";
+            "</div>");
   }).join("");
 
   /* 展开与收起：与联通公告一致 */
