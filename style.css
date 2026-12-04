@@ -337,41 +337,407 @@ main{max-width:960px;margin:0 auto;padding:16px;min-height:70vh;}
 .gen-item.on .tick{opacity:1;}
 .gen-empty{color:var(--sub);text-align:center;padding:28px 0;font-size:14px;}
 
-/* ===== 公告列表（湖南移动公告） ===== */
-.announce-sub{font-size:12px;color:var(--sub);margin:-6px 0 12px;}
-.announce-list{display:flex;flex-direction:column;gap:10px;}
-.ann-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;
-  box-shadow:0 1px 2px rgba(10,40,80,.05);}
-.ann-head{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;
-  transition:background .15s ease;}
-.ann-head:hover{background:#f6fafd;}
-.ann-date{flex:none;font-size:11.5px;font-weight:700;color:#fff;
-  background:linear-gradient(135deg,#0d8bec,#07568f);border-radius:8px;padding:4px 7px;white-space:nowrap;}
-.ann-title{flex:1 1 auto;font-weight:700;font-size:14.5px;color:var(--txt);line-height:1.45;}
-.ann-arrow{flex:none;color:#8aa4b8;transition:transform .2s ease;}
-.ann-item.open .ann-arrow{transform:rotate(180deg);color:#0d8bec;}
-.ann-summary{font-size:13px;color:var(--sub);line-height:1.7;padding:0 14px 12px;}
-.ann-item.open .ann-summary{display:none;}
-.ann-body{display:none;border-top:1px dashed var(--line);padding:13px 14px;
-  background:#fbfdfe;}
-.ann-item.open .ann-body{display:block;animation:fade .2s ease;}
-.ann-content{font-size:14px;color:#33434f;line-height:1.9;}
-.ann-content p{margin-bottom:10px;}
-.ann-content img{max-width:100%;height:auto;display:block;margin:8px auto;border-radius:8px;}
-.ann-content a{color:#0b6bbd;word-break:break-all;}
-.ann-content table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0;}
-.ann-content td,.ann-content th{border:1px solid var(--line);padding:6px 8px;text-align:left;word-break:break-all;}
-.ann-content th{background:#eef5fb;color:var(--sub);font-weight:600;}
-.ann-att{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
-.ann-att-btn{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:#07568f;
-  background:#e8f3fc;border:1px solid #cfe6f8;border-radius:8px;padding:6px 11px;
-  font-weight:600;text-decoration:none;transition:all .15s ease;max-width:100%;}
-.ann-att-btn:hover{background:#d9eefa;transform:translateY(-1px);}
-.ann-att-btn b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px;}
-.ann-noimg{font-size:13px;color:var(--sub);padding:4px 0;}
-.ann-more{margin-top:12px;}
-.ann-more a{font-size:13px;font-weight:600;color:#0d8bec;text-decoration:none;}
-.ann-more a:hover{text-decoration:underline;}
+
+/* ===== 中国移动公告：统一采用联通公告布局 ===== */
+
+/* 公告区域基础布局 */
+#view-announce,
+#view-announce .panel,
+#announceBox,
+#announceBox .ann-item,
+#announceBox .ann-body {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+
+#view-announce .announce-list,
+#announceBox {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+/* 省份筛选 */
+#view-announce .announce-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+#view-announce .announce-toolbar label {
+  font-size: 13px;
+  color: var(--sub);
+}
+
+#view-announce .announce-prov-select {
+  min-width: 110px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--card);
+  color: var(--txt);
+  font-size: 13px;
+  outline: none;
+}
+
+#view-announce .announce-prov-select:focus {
+  border-color: var(--blue);
+}
+
+/* 公告卡片 */
+#announceBox .ann-item {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(20, 20, 30, .05);
+}
+
+/* 标题区域 */
+#announceBox .ann-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+
+#announceBox .ann-head:hover {
+  background: #f0f8ff;
+}
+
+/* 日期和省份信息 */
+#announceBox .ann-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  flex: 0 0 auto;
+  gap: 5px;
+  min-width: 0;
+}
+
+#announceBox .ann-date {
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #0d8bec, #07568f);
+  border-radius: 8px;
+  padding: 4px 7px;
+  white-space: nowrap;
+}
+
+/* 省份标签 */
+#announceBox .ann-province {
+  display: inline-block;
+  flex: none;
+  margin-left: 0;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* 江西：蓝色 */
+#announceBox .ann-province.jiangxi {
+  color: #1677c8;
+  background: #e6f4ff;
+}
+
+/* 四川：绿色 */
+#announceBox .ann-province.sichuan {
+  color: #389e0d;
+  background: #f6ffed;
+}
+
+/* 未知省份 */
+#announceBox .ann-province.unknown {
+  color: #666;
+  background: #f2f2f2;
+}
+
+/* 公告标题 */
+#announceBox .ann-title {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--txt);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* 展开箭头 */
+#announceBox .ann-arrow {
+  flex: none;
+  color: #8aa4b8;
+  transition: transform .2s ease;
+}
+
+#announceBox .ann-item.open .ann-arrow {
+  transform: rotate(180deg);
+  color: #0d8bec;
+}
+
+/* 正文容器：默认收起 */
+#announceBox .ann-body {
+  display: none;
+  width: 100%;
+  padding: 13px 14px;
+  border-top: 1px dashed var(--line);
+  background: #fbfdfe;
+  overflow: visible;
+}
+
+#announceBox .ann-item.open .ann-body {
+  display: block;
+  animation: fade .2s ease;
+}
+
+/* 正文文字 */
+#announceBox .ann-content {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 14px;
+  color: #33434f;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+}
+
+#announceBox .ann-content p {
+  margin-bottom: 10px;
+}
+
+#announceBox .ann-content a {
+  color: #0b6bbd;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+/* 公告图片：限制宽度，保持原始比例 */
+#announceBox .ann-content img {
+  display: block;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  margin: 8px auto;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+/* 表格：允许横向滚动，不撑破页面 */
+#announceBox .ann-content table {
+  display: block;
+  width: max-content !important;
+  min-width: 100%;
+  max-width: 100%;
+  margin: 10px 0;
+  border-collapse: collapse;
+  table-layout: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+#announceBox .ann-content td,
+#announceBox .ann-content th {
+  border: 1px solid var(--line);
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+#announceBox .ann-content th {
+  background: #eef5fb;
+  color: var(--sub);
+  font-weight: 600;
+}
+
+/* 其他宽内容 */
+#announceBox .ann-content iframe,
+#announceBox .ann-content video {
+  max-width: 100% !important;
+}
+
+#announceBox .ann-content pre {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 附件 */
+#announceBox .ann-att {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+#announceBox .ann-att-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 6px 11px;
+  border: 1px solid #cfe6f8;
+  border-radius: 8px;
+  background: #e8f3fc;
+  color: #07568f;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+#announceBox .ann-att-btn:hover {
+  background: #d9eefa;
+}
+
+/* 无正文提示 */
+#announceBox .ann-noimg {
+  padding: 4px 0;
+  font-size: 13px;
+  color: var(--sub);
+}
+
+/* 官网原文链接 */
+#announceBox .ann-more {
+  margin-top: 12px;
+}
+
+#announceBox .ann-more a {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0d8bec;
+  text-decoration: none;
+}
+
+#announceBox .ann-more a:hover {
+  text-decoration: underline;
+}
+
+/* 手机屏幕适配 */
+@media (max-width: 600px) {
+  #announceBox .ann-head {
+    align-items: flex-start;
+    gap: 8px;
+    padding: 11px 10px;
+  }
+
+  #announceBox .ann-meta {
+    gap: 4px;
+  }
+
+  #announceBox .ann-date {
+    font-size: 10.5px;
+    padding: 3px 5px;
+  }
+
+  #announceBox .ann-province {
+    font-size: 10.5px;
+    padding: 3px 6px;
+  }
+
+  #announceBox .ann-title {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  #announceBox .ann-body {
+    padding: 10px;
+  }
+
+  #announceBox .ann-content {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  #announceBox .ann-content table {
+    font-size: 12px;
+  }
+
+  #announceBox .ann-content td,
+  #announceBox .ann-content th {
+    font-size: 12px;
+    padding: 5px 7px;
+  }
+}
+
+/* 深色模式 */
+body.dark #announceBox .ann-item {
+  background: var(--card);
+  border-color: var(--line);
+}
+
+body.dark #announceBox .ann-head:hover {
+  background: #202b38;
+}
+
+body.dark #announceBox .ann-body {
+  background: var(--card);
+  border-top-color: var(--line);
+}
+
+body.dark #announceBox .ann-content {
+  color: var(--txt);
+}
+
+body.dark #announceBox .ann-content a {
+  color: #75bdff;
+}
+
+body.dark #announceBox .ann-content th {
+  background: #1b2938;
+  color: var(--sub);
+}
+
+body.dark #announceBox .ann-content td,
+body.dark #announceBox .ann-content th {
+  border-color: var(--line);
+}
+
+body.dark #announceBox .ann-province.jiangxi {
+  color: #75bdff;
+  background: #17334a;
+}
+
+body.dark #announceBox .ann-province.sichuan {
+  color: #8cdb78;
+  background: #203c25;
+}
+
+body.dark #announceBox .ann-province.unknown {
+  color: #c5cbd3;
+  background: #303944;
+}
+
+body.dark #announceBox .ann-att-btn {
+  color: #9fc9ea;
+  background: #1e2b3a;
+  border-color: #2a3a4d;
+}
+
+body.dark #announceBox .ann-att-btn:hover {
+  background: #26394d;
+}
 
 /* ===== 深色模式（一键按钮 + 跟随系统，变量覆盖；2026.09 优化） ===== */
 body.dark{
@@ -463,110 +829,3 @@ body.dark .cmp-wrap{border-color:#2a3546}
   .tl-sec-entry .tl-sec-head{padding:9px 12px;}
 }
 
-/* ===== 中国移动公告省份筛选 ===== */
-
-.announce-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 12px;
-  flex-wrap: wrap;
-}
-
-.announce-toolbar label {
-  font-size: 13px;
-  color: var(--sub);
-}
-
-.announce-prov-select {
-  min-width: 110px;
-  padding: 7px 10px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: var(--panel);
-  color: var(--text);
-  font-size: 13px;
-  outline: none;
-}
-
-.announce-prov-select:focus {
-  border-color: var(--primary);
-}
-
-.ann-province {
-  flex: none;
-  font-size: 11px;
-  font-weight: 700;
-  color: #07568f;
-  background: #e8f3fc;
-  border: 1px solid #cfe6f8;
-  border-radius: 7px;
-  padding: 4px 7px;
-  white-space: nowrap;
-}
-
-body.dark .ann-province {
-  color: #9fc9ea;
-  background: #1e2b3a;
-  border-color: #2a3a4d;
-}
-
-
-/* ===== 移动公告正文显示修复 ===== */
-
-.ann-item,
-.ann-head,
-.ann-body,
-.ann-content {
-  box-sizing: border-box;
-  min-width: 0;
-  max-width: 100%;
-}
-
-.ann-head {
-  width: 100%;
-}
-
-.ann-title {
-  min-width: 0;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-}
-
-.ann-body {
-  width: 100%;
-  overflow: hidden;
-}
-
-.ann-content {
-  width: 100%;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-}
-
-.ann-content * {
-  max-width: 100%;
-  box-sizing: border-box;
-}
-
-.ann-content img {
-  display: block;
-  width: auto;
-  max-width: 100% !important;
-  height: auto !important;
-  object-fit: contain;
-  margin: 10px auto;
-}
-
-.ann-content table {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  overflow-x: auto;
-}
-
-.ann-content pre,
-.ann-content code {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
