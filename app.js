@@ -1038,9 +1038,21 @@ function renderAnnounceList() {
         ).join("") + "</div>"
       : "";
 
-    const body = it.content && String(it.content).trim()
-      ? '<div class="ann-content">' + it.content + "</div>"
-      : '<div class="ann-noimg">该公告正文以图片形式发布，请点击查看官网原文。</div>';
+    const content = String(it.content || "").trim();
+
+const preparedContent = content.replace(
+  /<img\b(?![^>]*\breferrerpolicy=)[^>]*>/gi,
+  function (tag) {
+    return tag.replace(
+      /<img\b/i,
+      '<img referrerpolicy="no-referrer" loading="lazy" decoding="async"'
+    );
+  }
+);
+
+const body = content
+  ? '<div class="ann-content">' + preparedContent + "</div>"
+  : '<div class="ann-noimg">该公告正文以图片形式发布，请点击查看官网原文。</div>';
 
     return (
       '<div class="ann-item" data-i="' + i + '">' +
