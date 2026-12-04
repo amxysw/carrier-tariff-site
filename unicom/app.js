@@ -946,9 +946,11 @@ function safeHref(url) {
   }
   return url;
 }
+
 function renderAnnounce() {
   const box = $("announceBox");
   const sub = $("announceSub");
+  const filter = $("announceProvinceFilter");
 
   loadAnnounce().then((d) => {
     if (!d || !d.items || !d.items.length) {
@@ -958,65 +960,117 @@ function renderAnnounce() {
     }
 
     if (sub) {
-      sub.innerHTML = "数据更新时间：" + esc(d.updated || "") +
+      sub.textContent =
+        "数据更新时间：" + (d.updated || "") +
         " · 共 " + d.items.length + " 条公告";
     }
 
-    box.innerHTML = d.items.map((it, i) => {
-      const att = (it.attachments && it.attachments.length)
-        ? '<div class="ann-att">' + it.attachments.map((a) =>
-            '<a class="ann-att-btn" href="' + esc(safeHref(a.url)) +
-            '" target="_blank" rel="noopener" onclick="event.stopPropagation()">附件 · ' +
-            esc(a.name || "下载") + "</a>"
-          ).join("") + "</div>"
-        : "";
+    // 根据选择的省份渲染公告
+    const renderList = () => {
+      const selected = filter ? filter.value : "all";
 
-      const body = (it.content && it.content.trim())
-        ? '<div class="ann-content">' + it.content + "</div>"
-        : '<div class="ann-noimg">该公告正文以图片形式发布，请点击查看官网原文。</div>';
-
-      // 省份名称和颜色
-      const province = it.province || "未知";
-      const provinceClass = province === "江西" ? "jiangxi"
-        : province === "湖南" ? "hunan"
-        : province === "黑龙江" ? "heilongjiang"
-        : "unknown";
-
-      return '<div class="ann-item" data-i="' + i + '">' +
-        '<div class="ann-head">' +
-        '<span class="ann-date">' + esc(it.date || "") + "</span>" +
-        '<span class="ann-province ' + provinceClass + '">' +
-        esc(province) + "</span>" +
-        '<span class="ann-title">' + esc(it.title || "") + "</span>" +
-        '<span class="ann-arrow"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>' +
-        "</div>" +
-        (it.summary
-          ? '<div class="ann-summary">' + esc(it.summary) + "</div>"
-          : "") +
-        '<div class="ann-body">' + body + att +
-        '<div class="ann-more"><a href="' +
-        esc(safeHref(it.page_url || "#")) +
-        '" target="_blank" rel="noopener">查看官网原文</a></div>' +
-        "</div></div>";
-    }).join("");
-
-    // 公告展开与收起
-    box.querySelectorAll(".ann-item").forEach((el) => {
-      const h = el.querySelector(".ann-head");
-
-      h.addEventListener("click", () => {
-        const open = el.classList.toggle("open");
-        const arw = el.querySelector(".ann-arrow");
-
-        if (arw) {
-          arw.style.transform = open ? "rotate(180deg)" : "";
-        }
+      const items = d.items.filter((it) => {
+        return selected === "all" || it.province === selected;
       });
-    });
+
+      if (!items.length) {
+        box.innerHTML = '<div class="empty">该省份暂无公告</div>';
+        return;
+      }
+
+      box.innerHTML = items.map((it, i) => {
+        const province = it.province || "未知";
+
+        const provinceClass = province === "江西"
+          ? "jiangxi"
+          : province === "湖南"
+          ? "hunan"
+          : province === "黑龙江"
+          ? "heilongjiang"
+          : "unknown";
+
+        const att = (it.attachments && it.attachments.length)
+          ? '<div class="ann-att">' +
+            it.attachments.map((a) =>
+              '<a class="ann-att-btn" href="' +
+              esc(safeHref(a.url)) +
+              '" target="_blank" rel="noopener" onclick="event.stopPropagation()">附件 · ' +
+              esc(a.name || "下载") +
+              "</a>"
+            ).join("") +
+            "</div>"
+          : "";
+
+        const body = (it.content && it.content.trim())
+          ? '<div class="ann-content">' + it.content + "</div>"
+          : '<div class="ann-noimg">该公告正文以图片形式发布，请点击查看官网原文。</div>';
+
+        return '<div class="ann-item" data-i="' + i + '">' +
+          '<div class="ann-head">' +
+
+          '<div class="ann-meta">' +
+          '<span class="ann-date">' +
+          esc(it.date || "") +
+          "</span>" +
+
+          '<span class="ann-province ' + provinceClass + '">' +
+          esc(province) +
+          "</span>" +
+          "</div>" +
+
+          '<span class="ann-title">' +
+          esc(it.title || "") +
+          "</span>" +
+
+          '<span class="ann-arrow">' +
+          '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
+          '<polyline points="6 9 12 15 18 9"></polyline>' +
+          "</svg>" +
+          "</span>" +
+
+          "</div>" +
+
+          (it.summary
+            ? '<div class="ann-summary">' + esc(it.summary) + "</div>"
+            : "") +
+
+          '<div class="ann-body">' +
+          body +
+          att +
+          '<div class="ann-more">' +
+          '<a href="' + esc(safeHref(it.page_url || "#")) +
+          '" target="_blank" rel="noopener">查看官网原文</a>' +
+          "</div>" +
+          "</div>" +
+          "</div>";
+      }).join("");
+
+      // 展开与收起
+      box.querySelectorAll(".ann-item").forEach((el) => {
+        const h = el.querySelector(".ann-head");
+
+        h.addEventListener("click", () => {
+          const open = el.classList.toggle("open");
+          const arw = el.querySelector(".ann-arrow");
+
+          if (arw) {
+            arw.style.transform = open ? "rotate(180deg)" : "";
+          }
+        });
+      });
+    };
+
+    // 选择省份后立即切换，不重新请求数据
+    if (filter) {
+      filter.onchange = renderList;
+    }
+
+    renderList();
 
   }).catch(() => {
     if (sub) sub.textContent = "";
-    box.innerHTML = '<div class="empty">公告数据加载失败，请稍后重试</div>';
+    box.innerHTML =
+      '<div class="empty">公告数据加载失败，请稍后重试</div>';
   });
 }
 
