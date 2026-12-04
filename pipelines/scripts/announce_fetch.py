@@ -1,17 +1,18 @@
 
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""公告抓取脚本：江西移动公告 + 江西/湖南/黑龙江联通公告
+"""公告抓取脚本：江西/四川移动公告 + 江西/湖南/黑龙江联通公告
 
 用法:
     python3 pipelines/scripts/announce_fetch.py --move-dir data --uni-dir unicom/data
 
 说明:
-    - 移动江西公告列表/详情均为静态 JSON，GET 直取。
+    - 移动江西、四川公告列表/详情均采用静态 JSON GET。
     - 联通公告列表/详情共用 POST 接口，通过 province 参数区分省份。
     - 联通抓取江西(075)、湖南(074)、黑龙江(097)。
-    - 每个联通省份最多保留最新 15 条公告。
+    - 每个省份最多保留最新 15 条公告。
 """
+
 import os
 import re
 import json
@@ -24,6 +25,7 @@ _SSL_CNF = os.path.join(
     os.path.dirname(os.path.abspath(__file__)),
     "..", "mobile", "openssl_legacy.cnf"
 )
+
 if os.path.exists(_SSL_CNF):
     os.environ.setdefault("OPENSSL_CONF", _SSL_CNF)
 
@@ -38,24 +40,22 @@ UA = (
 
 MAX_KEEP = 15
 
-# ---------------- 移动(江西) ----------------
-
-MOVE_LIST_URL = (
-    "https://www.10086.cn/aboutus/news/pannounce/"
-    "jx/791/5004505_873_2361.json"
-)
-
-MOVE_DETAIL_PREFIX = (
-    "https://www.10086.cn/aboutus/news/pannounce/"
-    "jx/791/5004505_873_2361_detail_"
-)
-
-MOVE_DETAIL_PAGE = (
-    "https://www.10086.cn/aboutus/news/pannounce/"
-    "jx/index_791_791_detail_{id}.html"
-)
+# ---------------- 移动(江西、四川) ----------------
 
 MOVE_SITE = "https://www.10086.cn"
+
+MOVE_PROVINCES = {
+    "江西": {
+        "code": "jx",
+        "channel": "791",
+        "json_name": "5004505_873_2361",
+    },
+    "四川": {
+        "code": "sc",
+        "channel": "280",
+        "json_name": "5004505_873_2361",
+    },
+}
 
 # ---------------- 联通 ----------------
 
@@ -107,6 +107,7 @@ def _http_get(url, headers=None, timeout=30):
         url,
         headers=headers or {"User-Agent": UA}
     )
+
     return urllib.request.urlopen(
         req, timeout=timeout
     ).read().decode("utf-8", "ignore")
@@ -194,18 +195,21 @@ def clean_html(raw):
     h = raw
 
     h = re.sub(r"<\?xml.*?\?>", "", h, flags=re.S)
+
     h = re.sub(
         r"<style.*?</style>",
         "",
         h,
         flags=re.S | re.I
     )
+
     h = re.sub(
         r"<script.*?</script>",
         "",
         h,
         flags=re.S | re.I
     )
+
     h = re.sub(r"<!--.*?-->", "", h, flags=re.S)
 
     h = re.sub(
@@ -391,52 +395,79 @@ def now_str():
 
 # ---------------- 移动抓取 ----------------
 
-def fetch_move():
-    print("[移动] 拉取公告列表 ...")
+def fetch_move_province(province_name, config):
+    """抓取指定省份的中国移动公告"""
 
-    raw = _http_get(MOVE_LIST_URL)
+    code = config["code"]
+    channel = config["channel"]
+    json_name = config["json_name"]
+
+    base_url = (
+        "https://www.10086.cn/aboutus/news/pannounce/"
+        f"{code}/{channel}/"
+    )
+
+    list_url = base_url + json_name + ".json"
+
+    detail_prefix = (
+        base_url + json_name + "_detail_"
+    )
+
+    detail_page = (
+        "https://www.10086.cn/aboutus/news/pannounce/"
+        f"{code}/index_{channel}_{channel}_detail_"
+        "{id}.html"
+    )
+
+    print(
+        f"[移动-{province_name}] 拉取公告列表 ..."
+    )
+
+    raw = _http_get(list_url)
     j = json.loads(raw)
 
-    lst = j["cData"]["list"] or []
+    lst = j.get("cData", {}).get("list") or []
 
     items = []
 
     for row in lst:
         href = row.get("detail_href") or ""
 
-        mid = None
-        m = re.search(r"_detail_(\d+)\.", href)
+        m = re.search(
+            r"_detail_(\d+)\.",
+            href
+        )
 
-        if m:
-            mid = m.group(1)
-
-        if mid is None:
+        if not m:
             continue
+
+        mid = m.group(1)
 
         items.append({
             "id": mid,
             "title": row.get("noticeTitle") or "",
             "date": row.get("publishTime") or "",
-            "page_url": MOVE_DETAIL_PAGE.format(id=mid),
+            "page_url": detail_page.format(id=mid),
+            "province": province_name,
         })
 
     items.sort(
-        key=lambda x: x["date"],
+        key=lambda x: x.get("date") or "",
         reverse=True
     )
 
     items = items[:MAX_KEEP]
 
     print(
-        f"[移动] 列表 {len(lst)} 条，"
-        f"取最新 {len(items)} 条"
+        f"[移动-{province_name}] "
+        f"列表 {len(lst)} 条，取最新 {len(items)} 条"
     )
 
     for it in items:
         try:
             dj = json.loads(
                 _http_get(
-                    MOVE_DETAIL_PREFIX + it["id"] + ".json"
+                    detail_prefix + it["id"] + ".json"
                 )
             )
 
@@ -448,6 +479,7 @@ def fetch_move():
 
             it["summary"] = html_to_text(content)[:120]
             it["content"] = content
+
             it["attachments"] = find_attachments(
                 content,
                 MOVE_SITE
@@ -455,7 +487,8 @@ def fetch_move():
 
         except Exception as e:
             print(
-                f"[移动] 详情 {it['id']} 失败: {e}"
+                f"[移动-{province_name}] "
+                f"详情 {it['id']} 失败: {e}"
             )
 
             it["summary"] = ""
@@ -465,6 +498,56 @@ def fetch_move():
         time.sleep(0.4)
 
     return items
+
+
+def fetch_move():
+    """抓取江西、四川移动公告并合并"""
+
+    all_items = []
+
+    for province_name, config in MOVE_PROVINCES.items():
+        # 不吞掉省份列表请求异常，避免不完整数据覆盖旧文件
+        province_items = fetch_move_province(
+            province_name,
+            config
+        )
+
+        all_items.extend(province_items)
+
+    # 按省份 + 公告ID去重
+    unique_items = {}
+
+    for item in all_items:
+        key = (
+            item.get("province", ""),
+            item.get("id", "")
+        )
+
+        unique_items[key] = item
+
+    result = list(unique_items.values())
+
+    result.sort(
+        key=lambda x: x.get("date") or "",
+        reverse=True
+    )
+
+    print(
+        f"[移动] 江西、四川合并完成，"
+        f"共 {len(result)} 条公告"
+    )
+
+    for province_name in MOVE_PROVINCES:
+        count = sum(
+            1 for x in result
+            if x.get("province") == province_name
+        )
+
+        print(
+            f"[移动] {province_name}: {count} 条"
+        )
+
+    return result
 
 
 # ---------------- 联通抓取 ----------------
