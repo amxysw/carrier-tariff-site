@@ -849,3 +849,15 @@ body.dark #announceBox .ann-province.heilongjiang {
   color: #8cdb78 !important;
   background: #203c25 !important;
 }
+
+/* ===== 修复公告折叠时正文溢出 ===== */
+
+/* 默认折叠：隐藏正文 */
+#announceBox .ann-body {
+  display: none;
+}
+
+/* 展开状态：显示正文 */
+#announceBox .ann-item.open .ann-body {
+  display: block;
+}
