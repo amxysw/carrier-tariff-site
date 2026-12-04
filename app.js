@@ -1103,21 +1103,45 @@ function renderAnnounceList() {
     );
   }).join("");
 
-  /* 公告展开与收起 */
-  box.querySelectorAll(".ann-item").forEach((el) => {
-    const h = el.querySelector(".ann-head");
+  /* 公告展开与收起：使用事件委托 */
+if (!box.dataset.announceBound) {
+  box.addEventListener("click", (e) => {
+    const target = e.target instanceof Element
+      ? e.target
+      : e.target.parentElement;
 
-    if (!h) return;
+    if (!target) return;
 
-    h.addEventListener("click", () => {
-      const open = el.classList.toggle("open");
-      const arw = el.querySelector(".ann-arrow");
+    const head = target.closest(".ann-head");
+    if (!head || !box.contains(head)) return;
 
-      if (arw) {
-        arw.style.transform = open ? "rotate(180deg)" : "";
-      }
-    });
+    const item = head.closest(".ann-item");
+    if (!item) return;
+
+    item.classList.toggle("open");
   });
+
+  box.dataset.announceBound = "1";
+}
+
+/* 公告图片加载处理 */
+box.querySelectorAll(".ann-content img").forEach((img) => {
+  img.loading = "lazy";
+  img.decoding = "async";
+  img.referrerPolicy = "no-referrer";
+
+  img.addEventListener("error", function () {
+    const url = this.src;
+    const link = document.createElement("a");
+
+    link.href = safeHref(url);
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "公告图片加载失败，点击查看原图";
+
+    this.replaceWith(link);
+  }, { once: true });
+});
 }
 
 /* 初始化公告 */
