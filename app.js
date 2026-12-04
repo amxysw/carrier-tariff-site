@@ -980,47 +980,136 @@ function safeHref(url) {
   }
   return url;
 }
+
+/* ===== 中国移动公告列表：省份筛选 + 与公告样式统一 ===== */
+let announceItems = [];
+let announceUpdated = "";
+
+function getAnnounceProvince(it) {
+  const direct = String((it && it.province) || "").trim();
+  if (direct) return direct;
+
+  const url = String((it && it.page_url) || "").toLowerCase();
+  if (url.indexOf("/pannounce/jx/") >= 0) return "江西";
+  if (url.indexOf("/pannounce/sc/") >= 0) return "四川";
+  return "未知";
+}
+
+function announceProvinceClass(province) {
+  if (province === "江西") return "jiangxi";
+  if (province === "四川") return "sichuan";
+  return "unknown";
+}
+
+function renderAnnounceList() {
+  const box = $("announceBox");
+  const sub = $("announceSub");
+  const filter = $("announceProvFilter");
+  if (!box) return;
+
+  const selected = filter ? filter.value : "";
+  const filtered = selected
+    ? announceItems.filter((it) => getAnnounceProvince(it) === selected)
+    : announceItems;
+
+  if (sub) {
+    sub.textContent = announceItems.length
+      ? "数据更新时间：" + (announceUpdated || "未知") +
+        " · 当前 " + filtered.length + " 条公告"
+      : "";
+  }
+
+  if (!filtered.length) {
+    box.innerHTML = announceItems.length
+      ? '<div class="empty">该省份暂无公告</div>'
+      : '<div class="empty">暂无公告数据</div>';
+    return;
+  }
+
+  box.innerHTML = filtered.map((it, i) => {
+    const province = getAnnounceProvince(it);
+    const provinceClass = announceProvinceClass(province);
+
+    const att = Array.isArray(it.attachments) && it.attachments.length
+      ? '<div class="ann-att">' + it.attachments.map((a) =>
+          '<a class="ann-att-btn" href="' + esc(safeHref(a.url)) +
+          '" target="_blank" rel="noopener">附件 · ' +
+          esc(a.name || "下载") + "</a>"
+        ).join("") + "</div>"
+      : "";
+
+    const body = it.content && String(it.content).trim()
+      ? '<div class="ann-content">' + it.content + "</div>"
+      : '<div class="ann-noimg">该公告正文以图片形式发布，请点击查看官网原文。</div>';
+
+    return (
+      '<div class="ann-item" data-i="' + i + '">' +
+        '<div class="ann-head">' +
+          '<div class="ann-meta">' +
+            '<span class="ann-date">' + esc(it.date || "") + "</span>" +
+            '<span class="ann-province ' + provinceClass + '">' +
+              esc(province) + "</span>" +
+          "</div>" +
+          '<span class="ann-title">' + esc(it.title || "") + "</span>" +
+          '<span class="ann-arrow">' +
+            '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
+              '<polyline points="6 9 12 15 18 9"></polyline>' +
+            "</svg>" +
+          "</span>" +
+        "</div>" +
+        '<div class="ann-body">' + body + att +
+          '<div class="ann-more"><a href="' +
+          esc(safeHref(it.page_url || "#")) +
+          '" target="_blank" rel="noopener">查看官网原文</a></div>' +
+        "</div>" +
+      "</div>"
+    );
+  }).join("");
+
+  box.querySelectorAll(".ann-item").forEach((el) => {
+    const head = el.querySelector(".ann-head");
+    if (head) {
+      head.addEventListener("click", () => {
+        el.classList.toggle("open");
+      });
+    }
+  });
+}
+
 function renderAnnounce() {
   const box = $("announceBox");
   const sub = $("announceSub");
-  loadAnnounce().then((d) => {
-    if (!d || !d.items || !d.items.length) {
+  const filter = $("announceProvFilter");
+
+  if (filter && !filter.dataset.bound) {
+    filter.addEventListener("change", renderAnnounceList);
+    filter.dataset.bound = "1";
+  }
+
+  if (box) {
+    box.innerHTML = '<div class="loading">加载公告…</div>';
+  }
+
+  loadAnnounce()
+    .then((d) => {
+      announceItems = d && Array.isArray(d.items)
+        ? d.items
+        : [];
+
+      announceUpdated = d ? (d.updated || "") : "";
+
+      renderAnnounceList();
+    })
+    .catch((e) => {
       if (sub) sub.textContent = "";
-      box.innerHTML = '<div class="empty">暂无公告数据</div>';
-      return;
-    }
-    if (sub) sub.innerHTML = "数据更新时间：" + esc(d.updated || "");
-    box.innerHTML = d.items.map((it, i) => {
-      const att = (it.attachments && it.attachments.length)
-        ? '<div class="ann-att">' + it.attachments.map((a) =>
-            '<a class="ann-att-btn" href="' + esc(safeHref(a.url)) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">附件 · ' + esc(a.name || "下载") + "</a>").join("") + "</div>"
-        : "";
-      const body = (it.content && it.content.trim())
-        ? '<div class="ann-content">' + it.content + "</div>"
-        : '<div class="ann-noimg">该公告正文以图片形式发布，请点击查看官网原文。</div>';
-      return '<div class="ann-item" data-i="' + i + '">' +
-        '<div class="ann-head">' +
-        '<span class="ann-date">' + esc(it.date || "") + "</span>" +
-        '<span class="ann-title">' + esc(it.title || "") + "</span>" +
-        '<span class="ann-arrow"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>' +
-        "</div>" +
-        (it.summary ? '<div class="ann-summary">' + esc(it.summary) + "</div>" : "") +
-        '<div class="ann-body">' + body + att +
-        '<div class="ann-more"><a href="' + esc(safeHref(it.page_url || "#")) + '" target="_blank" rel="noopener">查看官网原文</a></div>' +
-        "</div></div>";
-    }).join("");
-    box.querySelectorAll(".ann-item").forEach((el) => {
-      const h = el.querySelector(".ann-head");
-      h.addEventListener("click", () => {
-        const open = el.classList.toggle("open");
-        const arw = el.querySelector(".ann-arrow");
-        if (arw) arw.style.transform = open ? "rotate(180deg)" : "";
-      });
+
+      if (box) {
+        box.innerHTML =
+          '<div class="empty">公告数据加载失败：' +
+          esc(e.message || "请稍后重试") +
+          "</div>";
+      }
     });
-  }).catch(() => {
-    if (sub) sub.textContent = "";
-    box.innerHTML = '<div class="empty">公告数据加载失败，请稍后重试</div>';
-  });
 }
 
 const HIST_PAGE = 10;      // 历史每次渲染条数（渐变加载，避免一次性建巨量 DOM）
