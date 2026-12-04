@@ -510,3 +510,63 @@ body.dark .ann-province {
   background: #1e2b3a;
   border-color: #2a3a4d;
 }
+
+
+/* ===== 移动公告正文显示修复 ===== */
+
+.ann-item,
+.ann-head,
+.ann-body,
+.ann-content {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ann-head {
+  width: 100%;
+}
+
+.ann-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.ann-body {
+  width: 100%;
+  overflow: hidden;
+}
+
+.ann-content {
+  width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.ann-content * {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.ann-content img {
+  display: block;
+  width: auto;
+  max-width: 100% !important;
+  height: auto !important;
+  object-fit: contain;
+  margin: 10px auto;
+}
+
+.ann-content table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.ann-content pre,
+.ann-content code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
