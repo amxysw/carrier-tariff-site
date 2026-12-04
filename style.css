@@ -463,3 +463,50 @@ body.dark .cmp-wrap{border-color:#2a3546}
   .tl-sec-entry .tl-sec-head{padding:9px 12px;}
 }
 
+/* ===== 中国移动公告省份筛选 ===== */
+
+.announce-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  flex-wrap: wrap;
+}
+
+.announce-toolbar label {
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.announce-prov-select {
+  min-width: 110px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+}
+
+.announce-prov-select:focus {
+  border-color: var(--primary);
+}
+
+.ann-province {
+  flex: none;
+  font-size: 11px;
+  font-weight: 700;
+  color: #07568f;
+  background: #e8f3fc;
+  border: 1px solid #cfe6f8;
+  border-radius: 7px;
+  padding: 4px 7px;
+  white-space: nowrap;
+}
+
+body.dark .ann-province {
+  color: #9fc9ea;
+  background: #1e2b3a;
+  border-color: #2a3a4d;
+}
