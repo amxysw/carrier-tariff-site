@@ -970,215 +970,58 @@ function showDelDetail(ts, sec, name) {
   });
 }
 
-
-
-/* ===== 中国移动公告列表：与联通公告统一展示结构 ===== */
-
-/* 公告数据缓存 */
-let announceItems = [];
-let announceFilter = "";
-let announceUpdated = "";
-
-/* 链接安全检查 */
+/* ===== 公告列表（href 协议白名单兜底，阻止 javascript: 等危险链接） ===== */
 function safeHref(url) {
   url = String(url == null ? "" : url).trim();
-
   if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(url)) {
-    const lp = url.toLowerCase();
-
-    if (
-      lp.indexOf("http:") === 0 ||
-      lp.indexOf("https:") === 0 ||
-      lp.indexOf("mailto:") === 0
-    ) {
-      return url;
-    }
-
+    var lp = url.toLowerCase();
+    if (lp.indexOf("http:") === 0 || lp.indexOf("https:") === 0 || lp.indexOf("mailto:") === 0 || lp.indexOf("#") === 0) return url;
     return "#";
   }
-
   return url;
 }
-
-/* 获取公告所属省份 */
-function getAnnounceProvince(it) {
-  if (it && it.province) {
-    return String(it.province);
-  }
-
-  /* 兼容旧数据：从官网链接识别省份 */
-  const url = String((it && it.page_url) || "");
-  const m = url.match(/\/pannounce\/(jx|sc)\//i);
-
-  if (!m) {
-    return "未知";
-  }
-
-  return m[1].toLowerCase() === "jx" ? "江西" : "四川";
-}
-
-/* 渲染公告列表 */
-function renderAnnounceList() {
-  const box = $("announceBox");
-  const sub = $("announceSub");
-
-  if (!box) return;
-
-  const filtered = announceFilter
-    ? announceItems.filter(
-        (it) => getAnnounceProvince(it) === announceFilter
-      )
-    : announceItems;
-
-  if (!filtered.length) {
-    if (sub) {
-      sub.textContent = announceItems.length
-        ? "当前省份暂无公告"
-        : "";
-    }
-
-    box.innerHTML = announceItems.length
-      ? '<div class="empty">该省份暂无公告</div>'
-      : '<div class="empty">暂无公告数据</div>';
-
-    return;
-  }
-
-  if (sub) {
-    sub.textContent =
-      "数据更新时间：" +
-      (announceUpdated || "未知") +
-      " · 当前 " +
-      filtered.length +
-      " 条公告";
-  }
-
-  box.innerHTML = filtered.map((it, i) => {
-    const province = getAnnounceProvince(it);
-
-    const provinceClass =
-      province === "江西"
-        ? "jiangxi"
-        : province === "四川"
-        ? "sichuan"
-        : "unknown";
-
-    const att =
-      it.attachments && it.attachments.length
-        ? '<div class="ann-att">' +
-          it.attachments.map((a) =>
-            '<a class="ann-att-btn" href="' +
-            esc(safeHref(a.url)) +
-            '" target="_blank" rel="noopener" onclick="event.stopPropagation()">附件 · ' +
-            esc(a.name || "下载") +
-            "</a>"
-          ).join("") +
-          "</div>"
-        : "";
-
-    const body =
-      it.content && it.content.trim()
-        ? '<div class="ann-content">' + it.content + "</div>"
-        : '<div class="ann-noimg">该公告正文以图片形式发布，请点击查看官网原文。</div>';
-
-    return (
-      '<div class="ann-item" data-i="' +
-      i +
-      '">' +
-
-      '<div class="ann-head">' +
-
-      '<div class="ann-meta">' +
-      '<span class="ann-date">' +
-      esc(it.date || "") +
-      "</span>" +
-
-      '<span class="ann-province ' +
-      provinceClass +
-      '">' +
-      esc(province) +
-      "</span>" +
-      "</div>" +
-
-      '<span class="ann-title">' +
-      esc(it.title || "") +
-      "</span>" +
-
-      '<span class="ann-arrow">' +
-      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
-      '<polyline points="6 9 12 15 18 9"></polyline>' +
-      "</svg>" +
-      "</span>" +
-
-      "</div>" +
-
-      '<div class="ann-body">' +
-      body +
-      att +
-      '<div class="ann-more">' +
-      '<a href="' +
-      esc(safeHref(it.page_url || "#")) +
-      '" target="_blank" rel="noopener">查看官网原文</a>' +
-      "</div>" +
-      "</div>" +
-
-            "</div>");
-  }).join("");
-
-  /* 展开与收起：与联通公告一致 */
-  box.querySelectorAll(".ann-item").forEach((el) => {
-    const head = el.querySelector(".ann-head");
-
-    if (!head) return;
-
-    head.addEventListener("click", () => {
-      el.classList.toggle("open");
-    });
-  });
-}
-
-/* 初始化公告 */
 function renderAnnounce() {
   const box = $("announceBox");
   const sub = $("announceSub");
-
-  loadAnnounce()
-    .then((d) => {
-      announceItems =
-        d && Array.isArray(d.items)
-          ? d.items
-          : [];
-
-      announceUpdated = d
-        ? d.updated || ""
+  loadAnnounce().then((d) => {
+    if (!d || !d.items || !d.items.length) {
+      if (sub) sub.textContent = "";
+      box.innerHTML = '<div class="empty">暂无公告数据</div>';
+      return;
+    }
+    if (sub) sub.innerHTML = "数据更新时间：" + esc(d.updated || "");
+    box.innerHTML = d.items.map((it, i) => {
+      const att = (it.attachments && it.attachments.length)
+        ? '<div class="ann-att">' + it.attachments.map((a) =>
+            '<a class="ann-att-btn" href="' + esc(safeHref(a.url)) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">附件 · ' + esc(a.name || "下载") + "</a>").join("") + "</div>"
         : "";
-
-      const filter = $("announceProvFilter");
-
-      /* 省份筛选：空字符串代表全部 */
-      if (filter) {
-        filter.onchange = () => {
-          announceFilter = filter.value;
-          renderAnnounceList();
-        };
-
-        filter.value = announceFilter;
-      }
-
-      renderAnnounceList();
-    })
-    .catch(() => {
-      if (sub) {
-        sub.textContent = "";
-      }
-
-      if (box) {
-        box.innerHTML =
-          '<div class="empty">公告数据加载失败，请稍后重试</div>';
-      }
+      const body = (it.content && it.content.trim())
+        ? '<div class="ann-content">' + it.content + "</div>"
+        : '<div class="ann-noimg">该公告正文以图片形式发布，请点击查看官网原文。</div>';
+      return '<div class="ann-item" data-i="' + i + '">' +
+        '<div class="ann-head">' +
+        '<span class="ann-date">' + esc(it.date || "") + "</span>" +
+        '<span class="ann-title">' + esc(it.title || "") + "</span>" +
+        '<span class="ann-arrow"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>' +
+        "</div>" +
+        (it.summary ? '<div class="ann-summary">' + esc(it.summary) + "</div>" : "") +
+        '<div class="ann-body">' + body + att +
+        '<div class="ann-more"><a href="' + esc(safeHref(it.page_url || "#")) + '" target="_blank" rel="noopener">查看官网原文</a></div>' +
+        "</div></div>";
+    }).join("");
+    box.querySelectorAll(".ann-item").forEach((el) => {
+      const h = el.querySelector(".ann-head");
+      h.addEventListener("click", () => {
+        const open = el.classList.toggle("open");
+        const arw = el.querySelector(".ann-arrow");
+        if (arw) arw.style.transform = open ? "rotate(180deg)" : "";
+      });
     });
+  }).catch(() => {
+    if (sub) sub.textContent = "";
+    box.innerHTML = '<div class="empty">公告数据加载失败，请稍后重试</div>';
+  });
 }
-
 
 const HIST_PAGE = 10;      // 历史每次渲染条数（渐变加载，避免一次性建巨量 DOM）
 let histShown = 0;          // 当前已渲染条数
