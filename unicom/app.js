@@ -1030,11 +1030,9 @@ function renderAnnounce() {
 
           "</div>" +
 
-          (it.summary
-            ? '<div class="ann-summary">' + esc(it.summary) + "</div>"
-            : "") +
 
           '<div class="ann-body">' +
+          
           body +
           att +
           '<div class="ann-more">' +
