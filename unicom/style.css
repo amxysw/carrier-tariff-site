@@ -466,45 +466,171 @@ body.dark .cmp-wrap{border-color:#2a3546}
 }
 
 
-/* ===== 联通公告省份标识 ===== */
 
+/* ===== 三省联通公告布局 ===== */
+
+.announce-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.announce-toolbar .panel-title {
+  flex: 1 1 240px;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.announce-filter {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.announce-filter label {
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.announce-filter select {
+  height: 36px;
+  min-width: 112px;
+  max-width: 140px;
+  padding: 0 26px 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--txt);
+  font-size: 13px;
+  outline: none;
+}
+
+.announce-filter select:focus {
+  border-color: #e60012;
+}
+
+/* 公告标题区域 */
+.ann-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+}
+
+.ann-meta {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* 日期标签 */
+.ann-date {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 23px;
+  box-sizing: border-box;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+  background: linear-gradient(135deg, #e60012, #b3020e);
+  border-radius: 6px;
+  padding: 4px 7px;
+  white-space: nowrap;
+}
+
+/* 省份标签 */
 .ann-province {
-  flex: none;
+  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-height: 23px;
+  box-sizing: border-box;
+  padding: 4px 8px;
+  border-radius: 6px;
   font-size: 11px;
   font-weight: 700;
-  border-radius: 7px;
-  padding: 4px 7px;
+  line-height: 1.2;
   white-space: nowrap;
-  border: 1px solid transparent;
 }
 
-/* 江西 */
 .ann-province.jiangxi {
-  color: #b3020e;
-  background: #fff0f1;
-  border-color: #ffd3d7;
+  color: #c62828;
+  background: #ffebee;
 }
 
-/* 湖南 */
 .ann-province.hunan {
-  color: #9a5b00;
-  background: #fff6e5;
-  border-color: #f3dfb8;
+  color: #9a6700;
+  background: #fff4d6;
 }
 
-/* 黑龙江 */
 .ann-province.heilongjiang {
-  color: #245a9a;
-  background: #edf5ff;
-  border-color: #cfe2ff;
+  color: #1565c0;
+  background: #e7f1ff;
 }
 
-/* 未知省份 */
 .ann-province.unknown {
-  color: var(--sub);
-  background: var(--soft);
-  border-color: var(--line);
+  color: #666;
+  background: #eee;
+}
+
+/* 公告标题独占一行，避免被标签挤压 */
+.ann-title {
+  grid-column: 1;
+  min-width: 0;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--txt);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* 右侧展开箭头 */
+.ann-arrow {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  justify-self: center;
+  flex: 0 0 auto;
+}
+
+/* 手机屏幕适配 */
+@media (max-width: 480px) {
+  .announce-toolbar {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .announce-toolbar .panel-title {
+    flex-basis: 100%;
+  }
+
+  .announce-filter {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .ann-head {
+    padding: 11px 12px;
+    gap: 7px 8px;
+  }
+
+  .ann-title {
+    font-size: 14px;
+    line-height: 1.5;
+  }
 }
