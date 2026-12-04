@@ -465,3 +465,148 @@ body.dark .cmp-wrap{border-color:#2a3546}
   .tl-sec-entry .tl-sec-head{padding:9px 12px;}
 }
 
+
+
+
+/* ===== 三省公告：强制适配屏幕宽度 ===== */
+
+#view-announce,
+#view-announce .panel,
+#view-announce .announce-list,
+#view-announce .ann-item,
+#view-announce .ann-head,
+#view-announce .ann-body,
+#view-announce .ann-content {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+
+#view-announce .announce-list {
+  width: 100%;
+  overflow: hidden;
+}
+
+#view-announce .ann-item {
+  width: 100%;
+  overflow: hidden;
+}
+
+#view-announce .ann-head {
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) 20px;
+}
+
+#view-announce .ann-title {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+#view-announce .ann-body {
+  width: 100%;
+  overflow: hidden;
+}
+
+#view-announce .ann-content {
+  width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* 官网正文中的图片 */
+#view-announce .ann-content img {
+  display: block;
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 官网正文中的表格 */
+#view-announce .ann-content table {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  overflow-x: auto;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+/* 表格单元格允许换行 */
+#view-announce .ann-content td,
+#view-announce .ann-content th {
+  max-width: 100%;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* 其他可能带固定宽度的内容 */
+#view-announce .ann-content iframe,
+#view-announce .ann-content video {
+  max-width: 100% !important;
+}
+
+#view-announce .ann-content pre {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 手机端额外限制 */
+@media (max-width: 480px) {
+  #view-announce .panel {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  #view-announce .ann-item {
+    border-radius: 10px;
+  }
+
+  #view-announce .ann-body {
+    padding: 10px;
+  }
+
+  #view-announce .ann-content {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+}
+
+
+/* ===== 恢复三省公告标签颜色 ===== */
+#announceBox .ann-province {
+  display: inline-block;
+  padding: 3px 8px;
+  margin-left: 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#announceBox .ann-province.jiangxi {
+  color: #1677c8 !important;
+  background: #e6f4ff !important;
+}
+
+#announceBox .ann-province.hunan {
+  color: #d46b08 !important;
+  background: #fff7e6 !important;
+}
+
+#announceBox .ann-province.heilongjiang {
+  color: #389e0d !important;
+  background: #f6ffed !important;
+}
+
+#announceBox .ann-province.unknown {
+  color: #666 !important;
+  background: #f2f2f2 !important;
+}
