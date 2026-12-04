@@ -467,170 +467,115 @@ body.dark .cmp-wrap{border-color:#2a3546}
 
 
 
-/* ===== 三省联通公告布局 ===== */
 
-.announce-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 12px;
-}
+/* ===== 三省公告：强制适配屏幕宽度 ===== */
 
-.announce-toolbar .panel-title {
-  flex: 1 1 240px;
-  min-width: 0;
-  margin-bottom: 0;
-}
-
-.announce-filter {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  flex: 0 0 auto;
-  white-space: nowrap;
-}
-
-.announce-filter label {
-  font-size: 13px;
-  color: var(--sub);
-}
-
-.announce-filter select {
-  height: 36px;
-  min-width: 112px;
-  max-width: 140px;
-  padding: 0 26px 0 10px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: #fff;
-  color: var(--txt);
-  font-size: 13px;
-  outline: none;
-}
-
-.announce-filter select:focus {
-  border-color: #e60012;
-}
-
-/* 公告标题区域 */
-.ann-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 8px 10px;
-  padding: 12px 14px;
-  cursor: pointer;
-}
-
-.ann-meta {
-  grid-column: 1;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  min-width: 0;
-}
-
-/* 日期标签 */
-.ann-date {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  min-height: 23px;
+#view-announce,
+#view-announce .panel,
+#view-announce .announce-list,
+#view-announce .ann-item,
+#view-announce .ann-head,
+#view-announce .ann-body,
+#view-announce .ann-content {
   box-sizing: border-box;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.2;
-  color: #fff;
-  background: linear-gradient(135deg, #e60012, #b3020e);
-  border-radius: 6px;
-  padding: 4px 7px;
-  white-space: nowrap;
-}
-
-/* 省份标签 */
-.ann-province {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 23px;
-  box-sizing: border-box;
-  padding: 4px 8px;
-  border-radius: 6px;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-.ann-province.jiangxi {
-  color: #c62828;
-  background: #ffebee;
-}
-
-.ann-province.hunan {
-  color: #9a6700;
-  background: #fff4d6;
-}
-
-.ann-province.heilongjiang {
-  color: #1565c0;
-  background: #e7f1ff;
-}
-
-.ann-province.unknown {
-  color: #666;
-  background: #eee;
-}
-
-/* 公告标题独占一行，避免被标签挤压 */
-.ann-title {
-  grid-column: 1;
   min-width: 0;
-  font-weight: 700;
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--txt);
-  white-space: normal;
+  max-width: 100%;
+}
+
+#view-announce .announce-list {
+  width: 100%;
+  overflow: hidden;
+}
+
+#view-announce .ann-item {
+  width: 100%;
+  overflow: hidden;
+}
+
+#view-announce .ann-head {
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) 20px;
+}
+
+#view-announce .ann-title {
+  min-width: 0;
+  max-width: 100%;
   overflow-wrap: anywhere;
   word-break: break-word;
 }
 
-/* 右侧展开箭头 */
-.ann-arrow {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  align-self: center;
-  justify-self: center;
-  flex: 0 0 auto;
+#view-announce .ann-body {
+  width: 100%;
+  overflow: hidden;
 }
 
-/* 手机屏幕适配 */
+#view-announce .ann-content {
+  width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* 官网正文中的图片 */
+#view-announce .ann-content img {
+  display: block;
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 官网正文中的表格 */
+#view-announce .ann-content table {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  overflow-x: auto;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+/* 表格单元格允许换行 */
+#view-announce .ann-content td,
+#view-announce .ann-content th {
+  max-width: 100%;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* 其他可能带固定宽度的内容 */
+#view-announce .ann-content iframe,
+#view-announce .ann-content video {
+  max-width: 100% !important;
+}
+
+#view-announce .ann-content pre {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 手机端额外限制 */
 @media (max-width: 480px) {
-  .announce-toolbar {
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .announce-toolbar .panel-title {
-    flex-basis: 100%;
-  }
-
-  .announce-filter {
+  #view-announce .panel {
     width: 100%;
-    justify-content: flex-end;
+    min-width: 0;
+    overflow: hidden;
   }
 
-  .ann-head {
-    padding: 11px 12px;
-    gap: 7px 8px;
+  #view-announce .ann-item {
+    border-radius: 10px;
   }
 
-  .ann-title {
-    font-size: 14px;
-    line-height: 1.5;
+  #view-announce .ann-body {
+    padding: 10px;
+  }
+
+  #view-announce .ann-content {
+    font-size: 13px;
+    line-height: 1.8;
   }
 }
