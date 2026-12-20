@@ -3,10 +3,10 @@
     "rounds": 0
   },
   "henan": {
-    "rounds": 2,
-    "last_new": 2228,
-    "last_old": 3854,
-    "updated": "2026-12-20 14:06:54"
+    "rounds": 0,
+    "accepted": "2026-12-21 01:49:48",
+    "from": 3854,
+    "to": 2228
   },
   "quanguo": {
     "rounds": 0
