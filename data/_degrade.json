@@ -3,7 +3,10 @@
     "rounds": 0
   },
   "henan": {
-    "rounds": 0
+    "rounds": 1,
+    "last_new": 1191,
+    "last_old": 3847,
+    "updated": "2026-12-25 15:24:27"
   },
   "quanguo": {
     "rounds": 0
@@ -42,7 +45,10 @@
     "rounds": 0
   },
   "hubei": {
-    "rounds": 0
+    "rounds": 1,
+    "last_new": 647,
+    "last_old": 1206,
+    "updated": "2026-12-25 15:24:27"
   },
   "jiangsu": {
     "rounds": 0
