@@ -3,10 +3,7 @@
     "rounds": 0
   },
   "henan": {
-    "rounds": 2,
-    "last_new": 2282,
-    "last_old": 3847,
-    "updated": "2026-12-26 03:22:40"
+    "rounds": 0
   },
   "quanguo": {
     "rounds": 0
@@ -57,7 +54,10 @@
     "rounds": 0
   },
   "liaoning": {
-    "rounds": 0
+    "rounds": 1,
+    "last_new": 387,
+    "last_old": 826,
+    "updated": "2026-12-26 15:22:46"
   },
   "neimenggu": {
     "rounds": 0
@@ -90,7 +90,10 @@
     "rounds": 0
   },
   "xizang": {
-    "rounds": 0
+    "rounds": 1,
+    "last_new": 334,
+    "last_old": 672,
+    "updated": "2026-12-26 15:22:46"
   },
   "yunnan": {
     "rounds": 0
