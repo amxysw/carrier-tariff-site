@@ -3,10 +3,7 @@
     "rounds": 0
   },
   "henan": {
-    "rounds": 0,
-    "accepted": "2026-12-28 15:44:32",
-    "from": 3861,
-    "to": 1237
+    "rounds": 0
   },
   "quanguo": {
     "rounds": 0
@@ -30,10 +27,7 @@
     "rounds": 0
   },
   "guangxi": {
-    "rounds": 1,
-    "last_new": 647,
-    "last_old": 1152,
-    "updated": "2026-12-28 15:44:32"
+    "rounds": 0
   },
   "guizhou": {
     "rounds": 0
