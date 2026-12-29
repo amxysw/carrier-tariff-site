@@ -45,10 +45,16 @@
     "rounds": 0
   },
   "jiangsu": {
-    "rounds": 0
+    "rounds": 1,
+    "last_new": 1224,
+    "last_old": 1768,
+    "updated": "2026-12-29 15:59:47"
   },
   "jiangxi": {
-    "rounds": 0
+    "rounds": 1,
+    "last_new": 790,
+    "last_old": 2825,
+    "updated": "2026-12-29 15:59:47"
   },
   "jilin": {
     "rounds": 0
