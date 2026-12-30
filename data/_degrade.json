@@ -15,7 +15,10 @@
     "rounds": 0
   },
   "chongqing": {
-    "rounds": 0
+    "rounds": 1,
+    "last_new": 437,
+    "last_old": 1032,
+    "updated": "2026-12-30 15:34:24"
   },
   "fujian": {
     "rounds": 0
