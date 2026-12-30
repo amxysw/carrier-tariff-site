@@ -15,16 +15,16 @@
     "rounds": 0
   },
   "chongqing": {
-    "rounds": 1,
-    "last_new": 437,
-    "last_old": 1032,
-    "updated": "2026-12-30 15:34:24"
+    "rounds": 0
   },
   "fujian": {
     "rounds": 0
   },
   "gansu": {
-    "rounds": 0
+    "rounds": 1,
+    "last_new": 968,
+    "last_old": 1433,
+    "updated": "2026-12-31 07:51:37"
   },
   "guangdong": {
     "rounds": 0
