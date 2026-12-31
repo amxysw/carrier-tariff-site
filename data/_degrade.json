@@ -21,10 +21,7 @@
     "rounds": 0
   },
   "gansu": {
-    "rounds": 1,
-    "last_new": 968,
-    "last_old": 1433,
-    "updated": "2026-12-31 07:51:37"
+    "rounds": 0
   },
   "guangdong": {
     "rounds": 0
@@ -72,7 +69,10 @@
     "rounds": 0
   },
   "shandong": {
-    "rounds": 0
+    "rounds": 1,
+    "last_new": 1316,
+    "last_old": 2056,
+    "updated": "2026-12-31 15:54:23"
   },
   "shanghai": {
     "rounds": 0
@@ -93,7 +93,10 @@
     "rounds": 0
   },
   "yunnan": {
-    "rounds": 0
+    "rounds": 1,
+    "last_new": 719,
+    "last_old": 1296,
+    "updated": "2026-12-31 15:54:23"
   },
   "zhejiang": {
     "rounds": 0
