@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 09:25",
+ "updated": "2026-12-31 20:53",
  "count": 15,
  "items": [
   {
@@ -66,15 +66,6 @@
    "attachments": []
   },
   {
-   "id": "2c1ae0ed9760b04f0198876370e9015b",
-   "title": "江西联通反诈宣传",
-   "date": "2025-07-31",
-   "page_url": "https://www.10010.com/wt_links/index.html#/announcementDetail?announcementId=2c1ae0ed9760b04f0198876370e9015b&pageSize=12&pageNo=1",
-   "summary": "",
-   "content": "<p><img src=\"https://m1.img.10010.com/resources/noticeSys/20250808/jpg//17546180124066299.jpg\"><img src=\"https://m1.img.10010.com/resources/noticeSys/20250808/jpg//17546180230697404.jpg\"><img src=\"https://m1.img.10010.com/resources/noticeSys/20250808/jpg//17546180322886339.jpg\"><img src=\"https://m1.img.10010.com/resources/noticeSys/20250808/jpg//17546180383111955.jpg\"><img src=\"https://m1.img.10010.com/resources/noticeSys/20250808/jpg//17546180453217822.jpg\"><img src=\"https://m1.img.10010.com/resources/noticeSys/20250808/jpg//17546180588334166.jpg\"><img src=\"https://m1.img.10010.com/resources/noticeSys/20250808/jpg//17546180638151296.jpg\"><img src=\"https://m1.img.10010.com/resources/noticeSys/20250808/jpg//17546180694824237.jpg\"><img src=\"https://m1.img.10010.com/resources/noticeSys/20250808/jpg//17546180748964861.jpg\"><img src=\"https://m1.img.10010.com/resources/noticeSys/20250808/jpg//17546180792258492.jpg\"><img src=\"https://m1.img.10010.com/resources/noticeSys/20250808/jpg//17546180835479055.jpg\"><img src=\"https://m1.img.10010.com/resources/noticeSys/20250808/jpg//17546180896079956.jpg\"><img src=\"https://m1.img.10010.com/resources/noticeSys/20250808/jpg//17546180948511883.jpg\"></p>",
-   "attachments": []
-  },
-  {
    "id": "2c1ae0ed9760b04f0197e8ff580c00cd",
    "title": "产品试用范围公示",
    "date": "2025-07-08",
@@ -120,6 +111,15 @@
    "attachments": []
   },
   {
+   "id": "04aefaf08f256fde018f7afacaf80089",
+   "title": "部分加油包产品停止销售公告",
+   "date": "2024-05-15",
+   "page_url": "https://www.10010.com/wt_links/index.html#/announcementDetail?announcementId=04aefaf08f256fde018f7afacaf80089&pageSize=12&pageNo=1",
+   "summary": "",
+   "content": "<p><img src=\"https://m1.img.10010.com/resources/noticeSys/20240515/jpg//20240515143943972.jpg\"></p>",
+   "attachments": []
+  },
+  {
    "id": "04aefaf08f256fde018f7afa40600087",
    "title": "部分产品停止销售公告",
    "date": "2024-05-15",
@@ -129,12 +129,12 @@
    "attachments": []
   },
   {
-   "id": "04aefaf08f256fde018f7afacaf80089",
-   "title": "部分加油包产品停止销售公告",
-   "date": "2024-05-15",
-   "page_url": "https://www.10010.com/wt_links/index.html#/announcementDetail?announcementId=04aefaf08f256fde018f7afacaf80089&pageSize=12&pageNo=1",
+   "id": "04aefaf08e8bf079018ebcea0b180033",
+   "title": "江西联通资费停售公告",
+   "date": "2024-04-08",
+   "page_url": "https://www.10010.com/wt_links/index.html#/announcementDetail?announcementId=04aefaf08e8bf079018ebcea0b180033&pageSize=12&pageNo=1",
    "summary": "",
-   "content": "<p><img src=\"https://m1.img.10010.com/resources/noticeSys/20240515/jpg//20240515143943972.jpg\"></p>",
+   "content": "<p><img src=\"https://m1.img.10010.com/resources/noticeSys/20240408/png//20240408165312986.png\"></p>",
    "attachments": []
   }
  ]
