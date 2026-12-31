@@ -1,9 +1,15 @@
 {
   "hunan": {
-    "rounds": 0
+    "rounds": 1,
+    "last_new": 1036,
+    "last_old": 1487,
+    "updated": "2027-01-01 04:36:01"
   },
   "henan": {
-    "rounds": 0
+    "rounds": 1,
+    "last_new": 2081,
+    "last_old": 3900,
+    "updated": "2027-01-01 04:36:01"
   },
   "quanguo": {
     "rounds": 0
@@ -69,10 +75,7 @@
     "rounds": 0
   },
   "shandong": {
-    "rounds": 1,
-    "last_new": 1316,
-    "last_old": 2056,
-    "updated": "2026-12-31 15:54:23"
+    "rounds": 0
   },
   "shanghai": {
     "rounds": 0
@@ -87,16 +90,16 @@
     "rounds": 0
   },
   "xinjiang": {
-    "rounds": 0
+    "rounds": 1,
+    "last_new": 735,
+    "last_old": 1302,
+    "updated": "2027-01-01 04:36:01"
   },
   "xizang": {
     "rounds": 0
   },
   "yunnan": {
-    "rounds": 1,
-    "last_new": 719,
-    "last_old": 1296,
-    "updated": "2026-12-31 15:54:23"
+    "rounds": 0
   },
   "zhejiang": {
     "rounds": 0
