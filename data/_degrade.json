@@ -1,15 +1,9 @@
 {
   "hunan": {
-    "rounds": 0,
-    "accepted": "2027-01-02 04:52:19",
-    "from": 1487,
-    "to": 1037
+    "rounds": 0
   },
   "henan": {
-    "rounds": 0,
-    "accepted": "2027-01-02 04:52:19",
-    "from": 3900,
-    "to": 2078
+    "rounds": 0
   },
   "quanguo": {
     "rounds": 0
@@ -54,10 +48,7 @@
     "rounds": 0
   },
   "jiangxi": {
-    "rounds": 2,
-    "last_new": 1797,
-    "last_old": 2825,
-    "updated": "2027-01-02 04:52:19"
+    "rounds": 0
   },
   "jilin": {
     "rounds": 0
@@ -93,10 +84,7 @@
     "rounds": 0
   },
   "xinjiang": {
-    "rounds": 0,
-    "accepted": "2027-01-02 04:52:19",
-    "from": 1302,
-    "to": 735
+    "rounds": 0
   },
   "xizang": {
     "rounds": 0
